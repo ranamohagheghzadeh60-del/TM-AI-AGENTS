@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TM AI AGENTS</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc5;--blue:#5795ff;--cyan:#4bd6d0;--purple:#9c7bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17294a 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0b1220dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}.status{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 76px)}
+aside{padding:22px 16px;border-left:1px solid var(--line);background:#0d1524}.label{font-size:11px;color:var(--muted);margin:8px 8px 14px}
+.agent{width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--text);text-align:right;cursor:pointer;margin:5px 0;font:inherit}
+.agent:hover,.agent.active{background:var(--panel2);border-color:#35527a}.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px #4bd6d077}
+main{padding:26px;max-width:1100px;width:100%;margin:auto}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+h1{font-size:27px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.9}
+.badge{background:#152a40;border:1px solid #2d526e;color:var(--cyan);padding:8px 12px;border-radius:30px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.card,.box{background:linear-gradient(145deg,var(--panel),#101827);border:1px solid var(--line);border-radius:16px;padding:16px}.card b{font-size:21px;display:block;margin-bottom:5px}.card span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:10px;cursor:pointer}.tab.active{background:#1b3150;color:white;border-color:#416da8}
+.box h2{font-size:16px;margin:0 0 14px}.chatlog{height:330px;overflow:auto;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;white-space:pre-wrap;line-height:1.9;font-size:13px}
+.msg{padding:11px 13px;border-radius:12px;margin:8px 0;max-width:92%;white-space:pre-wrap;line-height:1.9}.user{background:#1c3c65;margin-right:auto}.bot{background:#182438;margin-left:auto;border:1px solid #2a405d}
+.row{display:flex;gap:9px}input,textarea,select{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--text);font:inherit;outline:none}textarea{min-height:95px;resize:vertical}
+button.primary{background:linear-gradient(90deg,#3978e8,#6654d9);color:white;border:0;border-radius:11px;padding:12px 19px;font:inherit;cursor:pointer;font-weight:bold}button:disabled{opacity:.5;cursor:wait}
+.hidden{display:none}.checks{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.checks label{font-size:13px;color:var(--muted)}.result{white-space:pre-wrap;line-height:2;font-size:13px}.hint{font-size:12px;color:var(--muted);line-height:1.9;margin-top:12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line);display:flex;overflow:auto;padding:8px}.label{display:none}.agent{min-width:max-content;width:auto;margin:0 4px;padding:10px}.hero{display:block}.badge{display:inline-block;margin-top:12px}.cards{grid-template-columns:1fr 1fr}main{padding:16px}.chatlog{height:42vh}}
+</style></head>
+<body>
+<header><div class="logo">TM <span>AI AGENTS</span></div><div class="status">● سیستم آماده دریافت مأموریت</div></header>
+<div class="layout">
+<aside><div class="label">تیم هوش مصنوعی</div>
+<button class="agent active" data-agent="brain"><i class="dot"></i> TM BRAIN</button>
+<button class="agent" data-agent="coder"><i class="dot"></i> TM CODER</button>
+<button class="agent" data-agent="research"><i class="dot"></i> TM RESEARCH</button>
+<button class="agent" data-agent="designer"><i class="dot"></i> TM DESIGNER</button>
+<button class="agent" data-agent="gamedev"><i class="dot"></i> TM GAME DEV</button>
+<button class="agent" data-agent="writer"><i class="dot"></i> TM WRITER</button>
+<button class="agent" data-agent="analyst"><i class="dot"></i> TM ANALYST</button>
+</aside>
+<main>
+<div class="hero"><div><h1>اتاق فرمان هوش مصنوعی</h1><div class="sub">یک مأموریت تعریف کن، ایجنت مناسب را انتخاب کن و کار را به تیم بسپار.</div></div><span class="badge">TM WORKFORCE / V1.0</span></div>
+<div class="cards"><div class="card"><b>۷</b><span>ایجنت آماده</span></div><div class="card"><b>۱</b><span>مدیر مرکزی</span></div><div class="card"><b>∞</b><span>ایده برای اجرا</span></div></div>
+<div class="tabs"><button class="tab active" data-tab="chat">گفت‌وگوی ایجنت</button><button class="tab" data-tab="mission">مأموریت گروهی</button></div>
+<section id="chat" class="box"><h2 id="chatTitle">گفت‌وگو با TM BRAIN</h2><div class="chatlog" id="chatlog"><div class="msg bot">سلام! من TM BRAIN هستم. چه مأموریتی برای تیم داری؟</div></div>
+<div class="row"><input id="message" placeholder="پیامت را بنویس..." autocomplete="off"><button class="primary" id="send">ارسال</button></div><div class="hint">گفت‌وگو در همین مرورگر نگهداری می‌شود. برای پاسخ‌گویی واقعی باید API روی سرور تنظیم شده باشد.</div></section>
+<section id="mission" class="box hidden"><h2>تعریف مأموریت گروهی</h2><textarea id="missionText" placeholder="مثلاً یک فروشگاه اینترنتی مدرن طراحی کن و ساختار فنی و رابط کاربری آن را پیشنهاد بده..."></textarea>
+<div class="checks"><label><input type="checkbox" value="coder" checked> TM CODER</label><label><input type="checkbox" value="research" checked> TM RESEARCH</label><label><input type="checkbox" value="designer" checked> TM DESIGNER</label><label><input type="checkbox" value="gamedev"> TM GAME DEV</label><label><input type="checkbox" value="writer"> TM WRITER</label><label><input type="checkbox" value="analyst"> TM ANALYST</label></div>
+<button class="primary" id="runMission">اجرای مأموریت با تیم</button><p class="hint">ایجنت‌ها به‌ترتیب خروجی می‌دهند و TM BRAIN در پایان گزارش‌ها را تلفیق می‌کند. هر مرحله یک درخواست API مصرف می‌کند.</p><div id="missionOutput" class="result"></div></section>
+</main></div>
+<script>
+let current="brain", histories={};
+const names={brain:"TM BRAIN",coder:"TM CODER",research:"TM RESEARCH",designer:"TM DESIGNER",gamedev:"TM GAME DEV",writer:"TM WRITER",analyst:"TM ANALYST"};
+const log=document.getElementById("chatlog");
+function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+document.querySelectorAll(".agent").forEach(b=>b.onclick=()=>{document.querySelectorAll(".agent").forEach(x=>x.classList.remove("active"));b.classList.add("active");current=b.dataset.agent;document.getElementById("chatTitle").textContent="گفت‌وگو با "+names[current];log.innerHTML="";(histories[current]||[]).forEach(m=>add(m.content,m.role==="user"?"user":"bot"));if(!log.children.length)add("سلام! من "+names[current]+" هستم. چطور می‌توانم کمک کنم؟","bot");});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("chat").classList.toggle("hidden",b.dataset.tab!=="chat");document.getElementById("mission").classList.toggle("hidden",b.dataset.tab!=="mission");});
+async function send(){const input=document.getElementById("message"),message=input.value.trim();if(!message)return;input.value="";add(message,"user");histories[current]=histories[current]||[];histories[current].push({role:"user",content:message});const btn=document.getElementById("send");btn.disabled=true;btn.textContent="در حال فکر...";try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agentId:current,message,history:histories[current].slice(0,-1)})});const data=await r.json();if(!r.ok)throw Error(data.error||"خطا");add(data.reply,"bot");histories[current].push({role:"assistant",content:data.reply});}catch(e){add("خطا: "+e.message,"bot");}finally{btn.disabled=false;btn.textContent="ارسال";}}
+document.getElementById("send").onclick=send;document.getElementById("message").onkeydown=e=>{if(e.key==="Enter")send();};
+document.getElementById("runMission").onclick=async()=>{const mission=document.getElementById("missionText").value.trim();if(!mission)return alert("شرح مأموریت را بنویس.");const ids=[...document.querySelectorAll(".checks input:checked")].map(x=>x.value);const btn=document.getElementById("runMission"),out=document.getElementById("missionOutput");btn.disabled=true;btn.textContent="تیم در حال همکاری است...";out.textContent="در حال اجرای مراحل مأموریت؛ ممکن است کمی طول بکشد.";try{const r=await fetch("/api/mission",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mission,agentIds:ids})});const d=await r.json();if(!r.ok)throw Error(d.error||"خطا");out.textContent=d.results.map(x=>"【"+x.name+"】\n"+x.output).join("\n\n")+" \n\n════════ گزارش نهایی TM BRAIN ════════\n"+d.final;}catch(e){out.textContent="خطا: "+e.message;}finally{btn.disabled=false;btn.textContent="اجرای مأموریت با تیم";}};
+</script></body></html>
