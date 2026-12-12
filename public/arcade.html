@@ -1,1 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TM ARCADE</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1020;
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ padding:22px;
+ background:#111a30;
+ border-bottom:1px solid #293653;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.wallet{
+ background:#252044;
+ padding:12px 18px;
+ border-radius:14px;
+ color:#facc15;
+}
+.container{max-width:1100px;margin:auto;padding:25px}
+.hero{
+ background:linear-gradient(120deg,#312e81,#6d28d9);
+ padding:35px;
+ border-radius:22px;
+ margin-bottom:25px;
+}
+.hero h1{font-size:32px;margin-top:0}
+.hero p{line-height:2;color:#e9ddff}
+.section-title{margin:30px 0 18px}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#151e33;
+ border:1px solid #293653;
+ border-radius:18px;
+ padding:22px;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#8b5cf6}
+.icon{font-size:42px}
+.card h3{margin-bottom:10px}
+.card p{color:#aab5ca;line-height:1.8}
+button{
+ background:#7c3aed;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 20px;
+ font-size:15px;
+ cursor:pointer;
+}
+button:hover{background:#6d28d9}
+.secondary{background:#26334e}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#8290aa;
+}
+#gameArea{
+ display:none;
+ margin-top:25px;
+ padding:25px;
+ background:#151e33;
+ border-radius:18px;
+ text-align:center;
+}
+input{
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #53617b;
+ background:#0b1020;
+ color:white;
+ width:120px;
+ font-size:18px;
+}
+#message{line-height:2;color:#facc15}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🎮 TM ARCADE</div>
+ <div class="wallet">🪙 موجودی: <span id="coins">0</span> توکن</div>
+</header>
+
+<div class="container">
+
+ <section class="hero">
+  <h1>به دنیای TM ARCADE خوش آمدی!</h1>
+  <p>
+   بازی کن، مأموریت انجام بده، توکن جمع کن
+   و از توکن‌ها برای خرید اشتراک TM AI AGENTS استفاده کن.
+  </p>
+  <button onclick="dailyReward()">🎁 جایزه ورود روزانه</button>
+ </section>
+
+ <h2 class="section-title">🎯 بازی‌های آرکید</h2>
+
+ <div class="games">
+
+  <div class="card">
+   <div class="icon">🧠</div>
+   <h3>حدس عدد</h3>
+   <p>عدد مخفی بین ۱ تا ۲۰ را پیدا کن و توکن بگیر.</p>
+   <button onclick="startGuess()">شروع بازی</button>
+  </div>
+
+  <div class="card">
+   <div class="icon">🔢</div>
+   <h3>ریاضی سریع</h3>
+   <p>محاسبات را سریع حل کن و امتیاز بگیر.</p>
+   <button onclick="startMath()">شروع بازی</button>
+  </div>
+
+  <div class="card">
+   <div class="icon">⚡</div>
+   <h3>سرعت عمل</h3>
+   <p>به محض ظاهر شدن هدف روی دکمه کلیک کن.</p>
+   <button onclick="startReaction()">شروع بازی</button>
+  </div>
+
+ </div>
+
+ <div id="gameArea">
+  <h2 id="gameTitle">بازی</h2>
+  <div id="gameContent"></div>
+  <p id="message"></p>
+  <button class="secondary" onclick="closeGame()">بازگشت به بازی‌ها</button>
+ </div>
+
+ <h2 class="section-title">🏆 امکانات آینده</h2>
+
+ <div class="games">
+  <div class="card">🏅 جدول رتبه‌بندی کاربران</div>
+  <div class="card">💎 فروشگاه اشتراک‌ها</div>
+  <div class="card">🎯 مأموریت‌های روزانه</div>
+ </div>
+
+</div>
+
+<footer>
+TM ARCADE © 2026 | Powered by TM AI AGENTS
+</footer>
+
+<script>
+let coins = Number(localStorage.getItem("tm_demo_coins") || 0);
+
+function updateCoins(){
+ document.getElementById("coins").textContent=coins;
+ localStorage.setItem("tm_demo_coins",coins);
+}
+
+function reward(amount){
+ coins+=amount;
+ updateCoins();
+ document.getElementById("message").textContent=
+ "آفرین! "+amount+" توکن آزمایشی دریافت کردی.";
+}
+
+function dailyReward(){
+ let today=new Date().toDateString();
+ if(localStorage.getItem("tm_demo_daily")===today){
+  alert("جایزه امروز را قبلاً دریافت کرده‌ای!");
+  return;
+ }
+ localStorage.setItem("tm_demo_daily",today);
+ reward(10);
+}
+
+function openGame(title,content){
+ document.getElementById("gameArea").style.display="block";
+ document.getElementById("gameTitle").textContent=title;
+ document.getElementById("gameContent").innerHTML=content;
+ document.getElementById("message").textContent="";
+ document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+}
+
+function closeGame(){
+ document.getElementById("gameArea").style.display="none";
+}
+
+function startGuess(){
+ let answer=Math.floor(Math.random()*20)+1;
+ let finished=false;
+ openGame("🧠 حدس عدد",`
+ <p>یک عدد بین ۱ تا ۲۰ حدس بزن.</p>
+ <input id="guessInput" type="number" min="1" max="20">
+ <button onclick="checkGuess()">بررسی</button>
+ `);
+ window.checkGuess=function(){
+  if(finished)return;
+  let n=Number(document.getElementById("guessInput").value);
+  if(n===answer){
+   finished=true;
+   reward(10);
+  }else if(n<answer){
+   document.getElementById("message").textContent="عدد بزرگ‌تری انتخاب کن!";
+  }else{
+   document.getElementById("message").textContent="عدد کوچک‌تری انتخاب کن!";
+  }
+ };
+}
+
+function startMath(){
+ let a=Math.floor(Math.random()*20)+1;
+ let b=Math.floor(Math.random()*20)+1;
+ let answer=a+b;
+ let finished=false;
+ openGame("🔢 ریاضی سریع",`
+ <p>${a} + ${b} = ؟</p>
+ <input id="mathInput" type="number">
+ <button onclick="checkMath()">بررسی جواب</button>
+ `);
+ window.checkMath=function(){
+  if(finished)return;
+  let n=Number(document.getElementById("mathInput").value);
+  if(n===answer){
+   finished=true;
+   reward(5);
+  }else{
+   document.getElementById("message").textContent="جواب اشتباه است. دوباره تلاش کن!";
+  }
+ };
+}
+
+function startReaction(){
+ openGame("⚡ سرعت عمل",`
+ <p id="reactionText">منتظر بمان...</p>
+ <button id="reactionButton" disabled>آماده باش!</button>
+ `);
+ let btn=document.getElementById("reactionButton");
+ let txt=document.getElementById("reactionText");
+ let start;
+ let done=false;
+ let delay=1500+Math.random()*2500;
+ let timer=setTimeout(()=>{
+  if(!document.getElementById("gameArea").style.display==="none")return;
+  txt.textContent="حالا کلیک کن!";
+  btn.disabled=false;
+  btn.textContent="کلیک!";
+  start=Date.now();
+ },delay);
+ btn.onclick=function(){
+  if(done)return;
+  if(!start){
+   clearTimeout(timer);
+   done=true;
+   document.getElementById("message").textContent="زودتر از موعد کلیک کردی!";
+   return;
+  }
+  done=true;
+  let time=Date.now()-start;
+  txt.textContent="زمان واکنش: "+time+" میلی‌ثانیه";
+  if(time<700)reward(10);
+  else if(time<1200)reward(5);
+  else document.getElementById("message").textContent="خوب بود! دفعه بعد سریع‌تر باش.";
+ };
+}
+
+updateCoins();
+</script>
+
+</body>
+  </html>
