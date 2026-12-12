@@ -55,4 +55,20 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelect
 async function send(){const input=document.getElementById("message"),message=input.value.trim();if(!message)return;input.value="";add(message,"user");histories[current]=histories[current]||[];histories[current].push({role:"user",content:message});const btn=document.getElementById("send");btn.disabled=true;btn.textContent="در حال فکر...";try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agentId:current,message,history:histories[current].slice(0,-1)})});const data=await r.json();if(!r.ok)throw Error(data.error||"خطا");add(data.reply,"bot");histories[current].push({role:"assistant",content:data.reply});}catch(e){add("خطا: "+e.message,"bot");}finally{btn.disabled=false;btn.textContent="ارسال";}}
 document.getElementById("send").onclick=send;document.getElementById("message").onkeydown=e=>{if(e.key==="Enter")send();};
 document.getElementById("runMission").onclick=async()=>{const mission=document.getElementById("missionText").value.trim();if(!mission)return alert("شرح مأموریت را بنویس.");const ids=[...document.querySelectorAll(".checks input:checked")].map(x=>x.value);const btn=document.getElementById("runMission"),out=document.getElementById("missionOutput");btn.disabled=true;btn.textContent="تیم در حال همکاری است...";out.textContent="در حال اجرای مراحل مأموریت؛ ممکن است کمی طول بکشد.";try{const r=await fetch("/api/mission",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mission,agentIds:ids})});const d=await r.json();if(!r.ok)throw Error(d.error||"خطا");out.textContent=d.results.map(x=>"【"+x.name+"】\n"+x.output).join("\n\n")+" \n\n════════ گزارش نهایی TM BRAIN ════════\n"+d.final;}catch(e){out.textContent="خطا: "+e.message;}finally{btn.disabled=false;btn.textContent="اجرای مأموریت با تیم";}};
+  <a href="/arcade.html" style="
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:9999;
+background:linear-gradient(135deg,#7c3aed,#2563eb);
+color:white;
+padding:15px 22px;
+border-radius:15px;
+text-decoration:none;
+font-family:Tahoma;
+font-weight:bold;
+box-shadow:0 5px 25px #0008;
+">
+🎮 ورود به TM ARCADE
+</a>
 </script></body></html>
