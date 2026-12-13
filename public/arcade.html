@@ -276,6 +276,118 @@ function startReaction(){
 
 updateCoins();
 </script>
+<section id="authBox" style="
+max-width:500px;
+margin:30px auto;
+padding:25px;
+background:#151e33;
+border:1px solid #293653;
+border-radius:18px;
+font-family:Tahoma;
+text-align:center;
+">
+<h2>👤 حساب کاربری TM</h2>
 
+<input id="authEmail" type="email"
+placeholder="ایمیل"
+style="width:100%;margin:8px 0;padding:13px">
+
+<input id="authPassword" type="password"
+placeholder="رمز عبور"
+style="width:100%;margin:8px 0;padding:13px">
+
+<input id="authUsername" type="text"
+placeholder="نام کاربری (برای ثبت‌نام)"
+style="width:100%;margin:8px 0;padding:13px">
+
+<button onclick="tmSignup()">ثبت‌نام</button>
+<button onclick="tmLogin()">ورود</button>
+<button onclick="tmLogout()">خروج</button>
+
+<p id="authStatus">هنوز وارد حساب نشده‌اید.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const tmSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function tmSignup(){
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+  const username = document.getElementById("authUsername").value;
+
+  if(!email || password.length < 6 || !username){
+    alert("ایمیل، نام کاربری و رمز حداقل ۶ کاراکتری وارد کن.");
+    return;
+  }
+
+  const {data,error} = await tmSupabase.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{username}
+    }
+  });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("authStatus").textContent =
+    "ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیلت را بررسی کن.";
+}
+
+async function tmLogin(){
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+
+  const {data,error} = await tmSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  showTMUser(data.user);
+}
+
+async function tmLogout(){
+  const {error} = await tmSupabase.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("authStatus").textContent =
+    "از حساب خارج شدی.";
+}
+
+function showTMUser(user){
+  document.getElementById("authStatus").textContent =
+    "خوش آمدی! " + user.email;
+}
+
+async function checkTMUser(){
+  const {data} = await tmSupabase.auth.getSession();
+
+  if(data.session){
+    showTMUser(data.session.user);
+  }
+}
+
+checkTMUser();
+</script>
 </body>
   </html>
